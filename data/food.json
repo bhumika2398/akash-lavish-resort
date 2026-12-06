@@ -1,0 +1,57 @@
+{
+  "food-dosa": {
+    "src": "/media/food/food-dosa.jpg",
+    "width": 1920,
+    "height": 1080,
+    "blur": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAALABQDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQAG/8QAJhAAAQQBAwEJAAAAAAAAAAAAAQIDBBEABSFBcRITFCIxQlJhsf/EABUBAQEAAAAAAAAAAAAAAAAAAAME/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAECERL/2gAMAwEAAhEDEQA/AEA/GchqjyWUoQTXbO4UT+dcHlabIiSApkB5hQpKvhfP3hxkvKSLcVuazVaEB4NtPts7cDfJ6naHl4tMjqsiQ9Pc7ykqR5KSmvTncZYvrDSHNRcK0g1QHTLF4QfTP//Z",
+    "title": "Dosa Twist Thali.jpg",
+    "author": "Elan1008",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dosa_Twist_Thali.jpg"
+  },
+  "food-scallops": {
+    "src": "/media/food/food-scallops.jpg",
+    "width": 1920,
+    "height": 1080,
+    "blur": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAALABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAIDBf/EAB8QAAICAQQDAAAAAAAAAAAAAAECAAMRBCFRcRIjMf/EABYBAQEBAAAAAAAAAAAAAAAAAAIBA//EABcRAQEBAQAAAAAAAAAAAAAAAAEAETH/2gAMAwEAAhEDEQA/ANDUWVV6dheAQSQta/SJfSVmukWPWtTEbLwOO5Gw+xDhSV3BKg4jG+xnCs2RniZgvJuFYmx9w6L2uTCL4g5yIRUv/9k=",
+    "title": "Pan seared scallops with grilled asparagus fine dining appetizer.jpg",
+    "author": "Wiki.cullin",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Pan_seared_scallops_with_grilled_asparagus_fine_dining_appetizer.jpg"
+  },
+  "food-tikka": {
+    "src": "/media/food/food-tikka.jpg",
+    "width": 1920,
+    "height": 639,
+    "blur": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAHABQDASIAAhEBAxEB/8QAFwABAAMAAAAAAAAAAAAAAAAAAAIFBv/EAB8QAQABBAIDAQAAAAAAAAAAAAECAAMEETFBBRJRFP/EABYBAQEBAAAAAAAAAAAAAAAAAAMBBP/EABgRAQEBAQEAAAAAAAAAAAAAAAEAEQIS/9oADAMBAAIRAxEAPwDNv5AttqFxZENDPvhOPtWOPg42fNcebZ9VjLYu3rR8pSs/ZhozjSueMv2kIyiibGlKUfprl//Z",
+    "title": "Paneer Tikka in India.jpg",
+    "author": "Rutvi Mistry",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paneer_Tikka_in_India.jpg"
+  },
+  "food-biryani": {
+    "src": "/media/food/food-biryani.jpg",
+    "width": 1920,
+    "height": 1440,
+    "blur": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAPABQDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAUBAwQG/8QAJBAAAgEDAwMFAAAAAAAAAAAAAQIDABESBCExFFFhIiNBUpH/xAAWAQEBAQAAAAAAAAAAAAAAAAABAgP/xAAYEQADAQEAAAAAAAAAAAAAAAAAAREhAv/aAAwDAQACEQMRAD8AljqHn9tbRvbdmtgeTbe373rUXWIh80cC3pY4jftXP62OZ9Q7RS5G9xGeAD2+Kr1uokkWFCREVTFjySfHiso3peD3r9G+7iWI/UkUUoixjjCGNWtxkATaih9MYf/Z",
+    "title": "Chicken Biryani with Boiled Egg.jpg",
+    "author": "Dr. Chinchu C.",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chicken_Biryani_with_Boiled_Egg.jpg"
+  },
+  "food-dessert": {
+    "src": "/media/food/food-dessert.jpg",
+    "width": 1920,
+    "height": 1280,
+    "blur": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAANABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMEBf/EACMQAAIBBAEDBQAAAAAAAAAAAAECAwAEERIhBUFREyIxcZH/xAAVAQEBAAAAAAAAAAAAAAAAAAADBP/EABkRAQADAQEAAAAAAAAAAAAAAAEAAhEhEv/aAAwDAQACEQMRAD8Als7D0QmX2VhsxUjCVa4CoypGZYmGGftzWHavEtyIpYA+3OdiP0d61rm4W3iMmjEAcIGwPr4qPwPZW3RyKPSoY/a8KsfOxFFMWV50WWRiC4yAvAA8UUbbvFjFdNQn/9k=",
+    "title": "Morozoff Dessert Plate.jpg",
+    "author": "Fred Cherrygarden",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Morozoff_Dessert_Plate.jpg"
+  }
+}

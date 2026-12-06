@@ -1,0 +1,233 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+@config "../tailwind.config.ts";
+
+:root {
+  /* Palette */
+  --parchment: #eeead7;       /* main light background */
+  --olive: #bdb85d;           /* signature accent: use sparingly */
+  --forest: #1f2b1c;          /* contrast sections, footer, overlays */
+  --cocoa: #5b3a27;           /* headings on light, secondary buttons */
+  --timber: #8a5d3b;          /* small details, icons, captions */
+  --ink: #1a1712;             /* body text on light */
+  --mist: #f4f1e4;            /* text on dark */
+  /* Roles */
+  --glacier: var(--parchment);
+  --sand: #e4dfc8;
+  --night: var(--forest);
+  --star: var(--olive);
+  --lake: var(--cocoa);
+  --wine: var(--cocoa);
+  --accent: var(--cocoa);     /* small labels on light */
+  --muted: #5e5242;
+  --line: rgb(91 58 39 / 0.22);
+  --heading: var(--cocoa);
+  --font-display: var(--font-cormorant), "Iowan Old Style", Georgia, serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Anything dark, or already carrying its own text colour, keeps headings in that colour. */
+.dark-section, .glass-dark, dialog, .text-white, .text-mist, .text-ink, [class*="bg-night"], [class*="bg-star"] { --heading: currentColor; }
+.glass, .mist-section { --heading: var(--cocoa); }
+
+@layer base {
+  html, body { overflow-x: clip; }
+  body { @apply bg-glacier font-sans text-body text-ink antialiased; }
+  h1, h2, h3 { color: var(--heading); @apply font-display font-medium text-balance; font-feature-settings: "kern", "liga", "dlig"; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 4px var(--glacier); }
+  ::selection { background: var(--star); color: var(--ink); }
+  section[id], [data-anchor] { scroll-margin-top: 10rem; }
+}
+
+@utility label { @apply font-mono text-label uppercase; }
+@utility wrap { @apply mx-auto w-full max-w-site px-6; }
+
+/* Glass: only ever over photography or moving content. */
+@utility glass {
+  background: rgb(238 234 215 / 0.93);
+  border: 1px solid rgb(189 184 93 / 0.45);
+  border-radius: 14px;
+  color: var(--ink);
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: rgb(238 234 215 / 0.55);
+    backdrop-filter: blur(20px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgb(244 241 228 / 0.55);
+  }
+}
+@utility glass-dark {
+  background: rgb(31 43 28 / 0.92);
+  border: 1px solid rgb(189 184 93 / 0.35);
+  border-radius: 14px;
+  color: #f4f1e4;
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: rgb(31 43 28 / 0.42);
+    backdrop-filter: blur(20px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgb(244 241 228 / 0.22);
+  }
+}
+
+@layer components {
+  .dark-section { @apply bg-night text-mist; --line: rgb(238 234 215 / 0.2); --muted: #cfcbb4; --accent: var(--star); }
+  .dark-section :focus-visible { outline-color: var(--glacier); box-shadow: 0 0 0 4px var(--night); }
+  .mist-section { background: var(--sand); --accent: #5b3a27; --muted: #5e5242; }
+  .glass, .glass-dark { --line: rgb(91 58 39 / 0.35); }
+  .glass { --muted: #4a3b2e; --accent: #5b3a27; }
+  .glass-dark { --muted: #f4f1e4; --accent: #bdb85d; }
+  .bg-glacier .credit.text-accent { color: var(--timber); }
+  .field { @apply min-h-11 w-full rounded-none border border-line bg-glacier/70 px-3 py-2 text-[0.9375rem] text-ink focus:border-ink; }
+  .field[aria-invalid="true"] { border-color: #8f2d1c; }
+  .field-label { @apply label mb-1 block text-muted; }
+  .field-error { @apply mt-1 text-xs font-medium text-[#8f2d1c]; }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .skeleton-dark { background: linear-gradient(100deg, #1f2b1c 35%, #2a3925 50%, #1f2b1c 65%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+  .skeleton { background: linear-gradient(100deg, var(--sand) 35%, #eeead7 50%, var(--sand) 65%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+}
+
+dialog.sheet { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; margin: 0; border: 0; padding: 0.75rem; background: rgb(31 43 28 / 0.45); backdrop-filter: blur(18px) saturate(140%); }
+dialog.sheet[open] { animation: fade 0.4s ease both; }
+html:has(dialog[open]) { overflow: hidden; }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes page-in { from { opacity: 0.6; } to { opacity: 1; } }
+@keyframes line-in { from { translate: 0 1.25rem; } to { translate: 0 0; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes ray { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.75; } }
+.page-in { animation: page-in 0.6s ease both; }
+.line-in { animation: line-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ray { animation: ray 9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Signature curve-cut frames, shared by heroes, gallery and section edges. */
+@utility arch { border-radius: 999px 999px 0 0; }
+@utility cut-a { clip-path: url(#cut-a); }
+@utility cut-b { clip-path: url(#cut-b); }
+@utility cut-c { clip-path: url(#cut-c); }
+@utility sweep-top { clip-path: ellipse(120% 100% at 50% 100%); }
+
+/* Below the desktop breakpoint, anchor jumps use the browser's own smooth scrolling. */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+@keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+.floaty { animation: floaty 7s ease-in-out infinite; }
+
+/* Home page motion graphics. All are switched off by the reduced-motion rule above. */
+@keyframes kenburns { from { scale: 1; } to { scale: 1.12; } }
+.kenburns { animation: kenburns 18s ease-in-out infinite alternate; }
+@keyframes word-up { from { translate: 0 105%; } to { translate: 0 0; } }
+.word-up { animation: word-up 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes gilt { to { background-position: -220% 0; } }
+.gilt { background: linear-gradient(100deg, #bdb85d 35%, #f4f1e4 50%, #bdb85d 65%) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gilt 5s linear infinite; }
+@keyframes shine { 0%, 60% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
+.shine { background: linear-gradient(105deg, transparent 42%, rgb(189 184 93 / 0.14) 50%, transparent 58%) 160% 0 / 220% 100% no-repeat; animation: shine 7s ease-in-out infinite; }
+@keyframes spin-slow { to { rotate: 360deg; } }
+.spin-slow { animation: spin-slow 22s linear infinite; }
+
+/* ───── Cinematic layer ───── */
+/* One grade for every photograph and film: lifted blacks, calmer colour. */
+main img, main video { filter: sepia(0.1) saturate(0.86) contrast(0.93) brightness(1.04); }
+/* Split tone for the large scenes: teal in the shadows, a gentle warmth in the highlights. */
+.split-tone { position: absolute; inset: 0; pointer-events: none; }
+.split-tone::before, .split-tone::after { content: ""; position: absolute; inset: 0; }
+.split-tone::before { background: #1f2b1c; mix-blend-mode: lighten; opacity: 0.3; }
+.split-tone::after { background: linear-gradient(200deg, #e6c79a, #8a7a62 55%, #5f6b4a); mix-blend-mode: soft-light; opacity: 0.45; }
+.vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 45%, rgb(18 24 16 / 0.72) 100%); }
+.grain { display: none; }
+@keyframes push-in { from { scale: 1; } to { scale: 1.08; } }
+.push-in { animation: push-in 12s cubic-bezier(0.25, 0.1, 0.25, 1) both; }
+@keyframes bar { 0% { scale: 1 1; } 100% { scale: 1 0; } }
+.letterbox { position: absolute; inset-inline: 0; height: 12svh; background: #121810; z-index: 20; pointer-events: none; animation: bar 1.4s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes title-in { from { translate: 0 108%; filter: blur(10px); } to { translate: 0 0; filter: blur(0); } }
+.title-in { display: block; animation: title-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes late { from { opacity: 0; } to { opacity: 1; } }
+.late { animation: late 1.2s 3s ease both; }
+.credit { font-family: var(--font-body), sans-serif; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; }
+@keyframes veil { from { opacity: 1; } 35% { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+.veil { animation: veil 0.9s ease both; }
+.leak { position: absolute; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(closest-side, rgb(214 212 130 / 0.6), rgb(110 130 50 / 0.25) 55%, transparent); }
+@media (prefers-reduced-motion: reduce) { .letterbox, .veil, .grain { display: none; } }
+.scenes-live { height: 100svh; min-height: 36rem; }
+.scenes-live [data-scene] { position: absolute; inset: 0; }
+
+/* ───── Estate: the calm layer ───── */
+.cta { display: inline-flex; min-height: 3.25rem; align-items: center; justify-content: center; gap: 0.6rem; padding: 0 2.25rem; border-radius: 999px; border: 1px solid var(--olive); background: var(--olive); color: var(--ink); font-weight: 500; transition: background-color 0.3s, color 0.3s; cursor: pointer; }
+.cta:hover { background: var(--mist); border-color: var(--mist); color: var(--ink); }
+.cta-line { background: transparent; border-color: currentColor; color: inherit; }
+.cta-small { min-height: 2.75rem; padding: 0 1.25rem; font-size: 0.875rem; }
+.link-line { display: inline-flex; min-height: 2.75rem; align-items: center; border-bottom: 1px solid var(--olive); }
+.frost { background: rgb(31 43 28 / 0.55); border: 1px solid rgb(244 241 228 / 0.22); border-radius: 999px 999px 6px 6px; padding-top: 5.5rem; backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 40px 80px -30px rgb(18 24 16 / 0.7), inset 0 1px 0 rgb(244 241 228 / 0.2); }
+.frost-bar { background: rgb(31 43 28 / 0.95) !important; }
+@media (min-width: 1024px) { .frost-bar { background: rgb(31 43 28 / 0.72) !important; backdrop-filter: blur(18px) saturate(1.2); } }
+.book-sheet { --line: rgb(244 241 228 / 0.2); --muted: #d9d6c2; }
+.book-sheet .ask { display: grid; min-width: 0; gap: 0.35rem; font-size: 0.875rem; color: var(--muted); }
+.book-sheet .ask :is(input, select) { min-height: 3rem; width: 100%; min-width: 0; border: 1px solid rgb(244 241 228 / 0.25); border-radius: 4px; background: rgb(244 241 228 / 0.08); padding: 0 0.75rem; color: var(--mist); color-scheme: dark; }
+.book-sheet option { color: var(--ink); }
+.menu-item { animation: menu-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes menu-in { from { opacity: 0; translate: 0 1.5rem; } to { opacity: 1; translate: 0 0; } }
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal="rise"] { opacity: 0; translate: 0 2.5rem; transition: opacity 1s var(--ease), translate 1s var(--ease); }
+  [data-reveal="rise"].in { opacity: 1; translate: 0 0; }
+  [data-reveal="arch"] > * { scale: 1.16; opacity: 0; transition: scale 1.8s var(--ease), opacity 1s var(--ease); }
+  [data-reveal="arch"].in > * { scale: 1; opacity: 1; }
+}
+
+/* Stacked, still versions first; scroll-driven versions where the browser can do them without script. */
+.door-stage, .day-stage { position: relative; }
+.door-out, .door-in { position: relative; height: 80svh; overflow: hidden; }
+.door-hint { display: none; }
+@media (max-width: 767px) { .door-out img { object-position: 63% 50% !important; } .door .door-out { transform-origin: 50% 55%; } }
+.day-panel { position: relative; }
+.day-photo { height: 65svh; }
+.day-copy { padding: 2.5rem 1.5rem 5rem; }
+.day-bar { display: none; }
+@media (min-width: 1024px) {
+  .day-panel { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; }
+  .day-photo { height: 100%; min-height: 38rem; }
+  .day-copy { padding: 4rem 5vw; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .arrival { view-timeline: --arrival block; }
+    .arrival-film { animation-name: arrival-film; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --arrival; animation-range: exit; }
+    .arrival-copy { animation-name: arrival-copy; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --arrival; animation-range: exit 0% exit 60%; }
+
+    .door { height: 320svh; view-timeline: --door block; }
+    .door-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+    .door-out, .door-in, .door-hint { position: absolute; inset: 0; height: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --door; animation-range: contain; }
+    .door-out { transform-origin: 59% 57%; animation-name: door-out; }
+    @media (max-width: 767px) { .door-out { transform-origin: 50% 55%; } }
+    .door-in { animation-name: door-in; }
+    .door-words { animation-name: door-words; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --door; animation-range: contain; }
+    .door-hint { display: grid; place-items: end center; padding-bottom: 14svh; font-size: clamp(3rem, 8vw, 7rem); text-shadow: 0 6px 40px rgb(18 24 16 / 0.8); pointer-events: none; animation-name: door-hint; }
+
+    @media (min-width: 1024px) {
+      .day { height: 420svh; view-timeline: --day block; }
+      .day-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+      .day-track { display: flex; width: 400%; height: 100%; animation-name: day-slide; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --day; animation-range: contain; }
+      .day-panel { width: 25%; height: 100%; }
+      .day-bar { display: block; position: absolute; left: 5vw; right: 5vw; bottom: 2.5rem; height: 1px; background: rgb(244 241 228 / 0.2); }
+      .day-bar span { display: block; height: 100%; background: var(--olive); transform-origin: left; animation-name: day-bar; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --day; animation-range: contain; }
+    }
+    .drift > * { animation-name: drift; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); }
+  }
+}
+@keyframes arrival-film { to { transform: scale(1.18) translateY(6%); } }
+@keyframes arrival-copy { to { transform: translateY(-18svh); opacity: 0; } }
+@keyframes door-out { 0%, 8% { transform: scale(1); } 70%, 100% { transform: scale(3.1); } }
+@keyframes door-in { 0%, 42% { opacity: 0; clip-path: inset(32% 38% 26% 38% round 999px 999px 0 0); } 52% { opacity: 1; } 80%, 100% { opacity: 1; clip-path: inset(0 0 0 0 round 0 0 0 0); } }
+@keyframes door-words { 0%, 72% { opacity: 0; translate: 0 2rem; } 86%, 100% { opacity: 1; translate: 0 0; } }
+@keyframes door-hint { 0%, 6% { opacity: 0; transform: translateY(2rem); } 16%, 32% { opacity: 1; transform: none; } 44%, 100% { opacity: 0; transform: translateY(-2rem); } }
+@keyframes day-slide { 0%, 6% { translate: 0 0; } 94%, 100% { translate: -75% 0; } }
+@keyframes day-bar { from { scale: 0.04 1; } to { scale: 1 1; } }
+@keyframes drift { from { transform: scale(1.18) translateY(-5%); } to { transform: scale(1.18) translateY(5%); } }
+
+/* Gallery */
+@keyframes fade-up { from { opacity: 0; } to { opacity: 1; } }
+.fade-up { animation: fade-up 1.2s ease both; }
+dialog.viewer { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; }
+dialog.viewer::backdrop { background: rgb(18 24 16 / 0.9); }
+dialog.viewer[open] { animation: fade 0.35s ease both; }
